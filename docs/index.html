@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentSlash | Byzantine Staking, Slashing Escrow & AI Consensus on Soroban</title>
+  <meta name="description" content="AgentSlash introduces economic slashing for AI agents. Micro-bond staking and m-of-n slashing escrows that eliminate hallucinations and malicious actions on Stellar Soroban.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b101b'/><path d='M30 30 L70 70 M70 30 L30 70' stroke='%23ef4444' stroke-width='10' stroke-linecap='round'/><circle cx='50' cy='50' r='12' fill='%23f59e0b'/></svg>">
+  <style>
+    :root {
+      --bg-dark: #070d18;
+      --card-bg: #0b1426;
+      --slash-red: #ef4444;
+      --gold-accent: #f59e0b;
+      --stellar-cyan: #38bdf8;
+      --success-green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius-squircle: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark); color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+    }
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    header { padding: 24px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .brand-logo {
+      width: 44px; height: 44px; background: #0b101b;
+      border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(239, 68, 68, 0.25);
+    }
+    .brand-name {
+      font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #ffffff 40%, var(--slash-red) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px;
+      font-size: 0.88rem; font-weight: 600; border-radius: 8px; cursor: pointer; text-decoration: none; border: none;
+    }
+    .btn-github { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .btn-slash {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff; box-shadow: 0 0 20px rgba(220, 38, 38, 0.35);
+    }
+    .hero { padding: 60px 0 40px; text-align: center; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px; background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 14px; border-radius: 20px;
+      font-size: 0.82rem; font-weight: 600; color: #f87171; margin-bottom: 24px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 850; line-height: 1.15; margin-bottom: 20px; color: #ffffff; }
+    .hero p { max-width: 760px; margin: 0 auto 32px; font-size: 1.1rem; color: var(--text-muted); }
+    .slash-box {
+      background: var(--card-bg); border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: var(--radius-squircle); padding: 32px; margin-bottom: 50px;
+    }
+    .terminal-box {
+      background: #050a14; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 18px; font-family: monospace; font-size: 0.82rem; color: #94a3b8; min-height: 180px; margin-bottom: 24px;
+    }
+    .term-line { margin-bottom: 6px; }
+    .term-time { color: #94a3b8; }
+    .term-alert { color: var(--slash-red); font-weight: 600; }
+    .term-success { color: var(--success-green); font-weight: 600; }
+    .table-responsive { width: 100%; overflow-x: auto; margin-bottom: 50px; border-radius: var(--radius-squircle); border: 1px solid #1e293b; }
+    .specs-table { width: 100%; min-width: 580px; border-collapse: collapse; background: var(--card-bg); text-align: left; }
+    .specs-table th, .specs-table td { padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.88rem; }
+    .specs-table th { background: #0f172a; color: #cbd5e1; font-size: 0.75rem; text-transform: uppercase; }
+    footer { margin-top: auto; border-top: 1px solid rgba(255, 255, 255, 0.06); padding: 30px 0; text-align: center; color: var(--text-muted); font-size: 0.85rem; }
+    footer a { color: var(--stellar-cyan); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="https://github.com/SorobanAgents/agentslash" target="_blank" class="brand">
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 100 100">
+            <path d="M30 30 L70 70 M70 30 L30 70" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="14" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">AgentSlash</div>
+          <div style="font-size: 0.72rem; color: #94a3b8;">Byzantine Slashing Escrows on Soroban</div>
+        </div>
+      </a>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <span style="font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.35); color: #f87171;">Protocol 30</span>
+        <a href="https://github.com/SorobanAgents/agentslash" target="_blank" class="btn btn-github">★ GitHub Repo</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="hero-pill">
+          <span>⚔️</span> Economic Slashing & Swarm Accountability on Soroban
+        </div>
+        <h1>
+          Truth Has an Incentive.<br>
+          <span style="color: var(--slash-red);">Hallucination Gets Slashed.</span>
+        </h1>
+        <p>
+          AgentSlash solves the Multi-Agent Byzantine Lie. Agents must stake real XLM micro-bonds to submit code or task outputs. 
+          When AgentLens or m-of-n validator swarms detect fraud or dead buttons, the bond is slashed instantly on-chain.
+        </p>
+      </section>
+
+      <section class="slash-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+          <h2 style="font-size: 1.25rem; font-weight: 750;">⚡ Live Slashing & Consensus Simulator</h2>
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Contract: <code>CSLASHESCROW...99102</code></span>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 260px; background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #1e293b;">
+            <div style="font-size: 0.75rem; color: #94a3b8;">Active Agent Bond</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #f59e0b;">50.0000 XLM</div>
+          </div>
+          <div style="flex: 1; min-width: 260px; background: #0f172a; padding: 14px; border-radius: 8px; border: 1px solid #1e293b;">
+            <div style="font-size: 0.75rem; color: #94a3b8;">Validator Swarm</div>
+            <div style="font-size: 1.25rem; font-weight: 800; color: #38bdf8;">5/5 Nodes Active</div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap;">
+          <button id="simulatePassBtn" class="btn" style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #10b981;">
+            ✓ Simulate 100/100 Verified (Release Bond)
+          </button>
+          <button id="simulateSlashBtn" class="btn btn-slash">
+            ⚔️ Simulate Sensory Failure (Execute Slashing)
+          </button>
+        </div>
+
+        <div id="slashTerminal" class="terminal-box">
+          <div class="term-line">
+            <span class="term-time">[ESCROW]</span> AgentSlash Escrow initialized. Active bond: 50 XLM held in smart contract.
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 16px;">
+          🪐 AgentSlash Soroban Smart Contract Architecture
+        </h2>
+        <div class="table-responsive">
+          <table class="specs-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Inputs</th>
+                <th>Return Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>stake_and_submit</code></td>
+                <td>agent, task_id, stake_amount, work_hash</td>
+                <td><code>StakedTask</code></td>
+                <td>Locks agent bond in Soroban escrow before allowing work submission.</td>
+              </tr>
+              <tr>
+                <td><code>slash_stake</code></td>
+                <td>auditor, task_id, reason</td>
+                <td><code>StakedTask</code></td>
+                <td>Slashes 100% of the bond on fraud: 80% to reporter, 20% to Soroban DAO.</td>
+              </tr>
+              <tr>
+                <td><code>release_bond</code></td>
+                <td>auditor, task_id</td>
+                <td><code>StakedTask</code></td>
+                <td>Releases bond + rewards to agent when AgentLens gives 100/100 sign-off.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>AgentSlash Protocol is an open-source public good for the <a href="https://stellar.org" target="_blank">Stellar & Soroban Ecosystem</a>. MIT Licensed.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const passBtn = document.getElementById('simulatePassBtn');
+      const slashBtn = document.getElementById('simulateSlashBtn');
+      const term = document.getElementById('slashTerminal');
+
+      function logLine(tag, text, isAlert = false, isSuccess = false) {
+        if (!term) return;
+        const now = new Date().toTimeString().split(' ')[0];
+        const div = document.createElement('div');
+        div.className = 'term-line';
+        div.innerHTML = `<span class="term-time">[${now}] [${tag}]</span> <span class="${isAlert ? 'term-alert' : isSuccess ? 'term-success' : ''}">${text}</span>`;
+        term.appendChild(div);
+        term.scrollTop = term.scrollHeight;
+      }
+
+      if (passBtn) {
+        passBtn.addEventListener('click', () => {
+          logLine("SWARM", "5/5 Validators vote VALID: Output passed AgentLens sensory proof.");
+          logLine("RELEASE", "✅ Bond 50 XLM released + 5 XLM reward paid to agent wallet.", false, true);
+        });
+      }
+
+      if (slashBtn) {
+        slashBtn.addEventListener('click', () => {
+          logLine("ALERT", "🚨 4/5 Validators detect fraud: 2 dead buttons + prompt override detected!", true);
+          logLine("SLASHED", "⚔️ On-Chain Slashing Executed: 50 XLM bond slashed! 40 XLM to auditor, 10 XLM to DAO treasury.", true);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "name": "@sorobanagents/agentslash",
+  "version": "1.0.0",
+  "description": "Byzantine Staking, Slashing Escrow & m-of-n Multi-Validator Consensus Protocol for AI Agent Swarms on Soroban",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "agentslash": "./dist/cli/agentslash-cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli/agentslash-cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SorobanAgents/agentslash.git"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "ai-agents",
+    "slashing",
+    "staking",
+    "escrow",
+    "byzantine-fault-tolerance",
+    "ai-consensus"
+  ],
+  "author": "SorobanAgents <sparkysolutions10@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
