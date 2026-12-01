@@ -76,3 +76,15 @@ impl AgentSlashEscrowContract {
 ## 📄 License
 
 MIT © [SorobanAgents](https://github.com/SorobanAgents)
+
+## Live Soroban Protocol 30 Deployment (Testnet)
+
+- **Contract ID:** `CC6Y4HO6MJUC42DKQC7RQTA4GFPWHS4767QOBPSRNLVKRXJKE33WYX45`
+- **Explorer:** https://stellar.expert/explorer/testnet/contract/CC6Y4HO6MJUC42DKQC7RQTA4GFPWHS4767QOBPSRNLVKRXJKE33WYX45
+- **SAC Token (Testnet XLM):** `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`
+- **WASM SHA-256:** `ceeecdb75405c37ed694390945207735bec1654cf68ba7bd7f17f976a9aaa898` (21.03 KB)
+
+### Verified Live Transactions
+- `initTx`: `f069b52d05a8b72616a70121f17af06884f51db39beb9f0e55ea3e142e231865`
+- `stakeSubmitTx`: `b9a970ace8bbca237c763d887e4d96ac12d1fbd2ad70975d8742eca5ccb91f03`
+- `releaseBondTx`: `45fdc2108b8354aedaa340930e55849805e17c1c406b1a25154e68d825e9d5f0`
